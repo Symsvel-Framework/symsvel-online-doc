@@ -1,4 +1,4 @@
-<!-- symsvel-home: 67e44fe024e300aa36d5eb92b03c824ced6d07811bedb2156002ac7d9311541e -->
+<!-- symsvel-home: af846371b5faafeb73ead006ad4c41ab560d3fcb9c590f95e1c341b99fedbde8 -->
 # Documentation développeur SymSvel
 
 Du premier projet au déploiement : guides pratiques et références pour les composants installés.
@@ -25,9 +25,15 @@ Du premier projet au déploiement : guides pratiques et références pour les co
 - [ACLs](symsvel/03-modules/acls/index.md)
 - [Admins](symsvel/03-modules/admins/index.md)
 - [Auth](symsvel/03-modules/auth/index.md)
+- [Contents](symsvel/03-modules/contents/index.md)
 - [Countries](symsvel/03-modules/countries/index.md)
+- [Documents](symsvel/03-modules/documents/index.md)
+- [Gdpr](symsvel/03-modules/gdpr/index.md)
 - [Languages](symsvel/03-modules/languages/index.md)
 - [Mails](symsvel/03-modules/mails/index.md)
+- [Native email customization](symsvel/03-modules/mails/mail-customization.en.md)
+- [Personnalisation native des e-mails](symsvel/03-modules/mails/mail-customization.md)
+- [Menus](symsvel/03-modules/menus/index.md)
 - [Roles](symsvel/03-modules/roles/index.md)
 - [Settings](symsvel/03-modules/settings/index.md)
 - [TwoFactor](symsvel/03-modules/two-factor/index.md)
