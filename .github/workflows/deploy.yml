@@ -8,13 +8,20 @@ on:
       - 'docs/**'
       - 'mkdocs.yml'
       - 'requirements.txt'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy.yml'
+      - 'docs/**'
+      - 'mkdocs.yml'
+      - 'requirements.txt'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: symsvel-online-doc-production
+  group: ${{ github.event_name == 'pull_request' && format('symsvel-online-doc-pr-{0}', github.event.pull_request.number) || 'symsvel-online-doc-production' }}
   cancel-in-progress: false
 
 jobs:
@@ -37,6 +44,7 @@ jobs:
           python -m mkdocs build --strict
           test -s site/index.html
       - name: Ensure deployment tools are available
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         shell: bash
         run: |
           set -euo pipefail
@@ -60,6 +68,7 @@ jobs:
           command -v ssh >/dev/null || { echo 'SSH client missing on runner'; exit 1; }
           command -v rsync >/dev/null || { echo 'rsync missing on runner'; exit 1; }
       - name: Publish static files over SSH
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         shell: bash
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
